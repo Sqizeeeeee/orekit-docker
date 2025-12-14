@@ -1,0 +1,15 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  orekit:
+    build: .
+    volumes:
+      - ./src:/app/src
+      - ./notebooks:/app/notebooks
+      - ./data:/app/data
+    environment:
+      - OREKIT_DATA=/app/orekit-data
+      - PYTHONPATH=/app/src
+      - JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+    command: python /app/src/main.py
